@@ -1,0 +1,11 @@
+<div class="card" (click)="onClick()">
+  <div class="card-image-container">
+    <img [src]="character.image" [alt]="character.name" class="card-image" loading="lazy" />
+  </div>
+  <div class="card-content">
+    <h3 class="card-name">{{ character.name }}</h3>
+    <span class="card-status" [class]="getStatusClass()">
+      {{ character.status }}
+    </span>
+  </div>
+</div>

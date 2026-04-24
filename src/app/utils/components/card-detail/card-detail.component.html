@@ -1,0 +1,58 @@
+@if (character(); as char) {
+  <div class="card-detail-overlay" (click)="onClose($event)">
+    <div class="card-detail-modal" (click)="$event.stopPropagation()">
+      <button class="card-detail-close" (click)="onCloseModal()">&times;</button>
+      
+      <img [src]="char.image" [alt]="char.name" class="card-detail-image" />
+      
+      <div class="card-detail-content">
+        <h2 class="card-detail-name">{{ char.name }}</h2>
+        <span class="card-detail-status" [class]="getStatusClass(char.status)">
+          {{ char.status }}
+        </span>
+        
+        <div class="card-detail-section">
+          <h3 class="card-detail-section-title">Información</h3>
+          <div class="card-detail-info">
+            <div class="card-detail-info-item">
+              <span class="card-detail-label">Especie:</span>
+              <span class="card-detail-value">{{ char.species }}</span>
+            </div>
+            <div class="card-detail-info-item">
+              <span class="card-detail-label">Tipo:</span>
+              <span class="card-detail-value">{{ char.type || 'N/A' }}</span>
+            </div>
+            <div class="card-detail-info-item">
+              <span class="card-detail-label">Género:</span>
+              <span class="card-detail-value">{{ char.gender }}</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="card-detail-section">
+          <h3 class="card-detail-section-title">Ubicación</h3>
+          <div class="card-detail-info">
+            <div class="card-detail-info-item">
+              <span class="card-detail-label">Ubicación actual:</span>
+              <span class="card-detail-value">{{ char.location.name }}</span>
+            </div>
+            <div class="card-detail-info-item">
+              <span class="card-detail-label">Origen:</span>
+              <span class="card-detail-value">{{ char.origin.name }}</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="card-detail-section">
+          <h3 class="card-detail-section-title">Episodios</h3>
+          <div class="card-detail-info">
+            <div class="card-detail-info-item">
+              <span class="card-detail-label">Cantidad:</span>
+              <span class="card-detail-value">{{ char.episode.length }} episodios</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+}

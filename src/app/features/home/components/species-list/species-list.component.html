@@ -1,0 +1,18 @@
+<div class="species-list">
+  @for (group of groupedSpecies(); track group.species) {
+    <div class="species-group">
+      <h2 class="species-title">{{ group.species }}</h2>
+      <span class="species-count">{{ group.characters.length }} personajes</span>
+      <div class="characters-grid">
+        @for (character of group.characters; track character.id) {
+          <app-card [character]="character" (cardClick)="onCardClick($event)" />
+        }
+      </div>
+    </div>
+  }
+</div>
+
+<app-card-detail 
+  [character]="selectedCharacter" 
+  (close)="onCloseDetail()" 
+/>
